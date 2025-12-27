@@ -142,14 +142,8 @@ internal struct _StringObject {
 
   @inlinable @inline(__always)
   init(count: Int, variant: Variant, discriminator: UInt64, flags: UInt16) {
-#if os(Android) && arch(arm64)
-    _internalInvariant(discriminator & 0x00FF_0000_0000_0000 == discriminator,
-      "only the second byte can carry the discriminator and small count on Android AArch64")
-#else
     _internalInvariant(discriminator & 0xFF00_0000_0000_0000 == discriminator,
       "only the top byte can carry the discriminator and small count")
-#endif
-
     self._count = count
     self._variant = variant
     self._discriminator = UInt8(truncatingIfNeeded: discriminator &>> 56)

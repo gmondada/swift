@@ -43,7 +43,7 @@ static void configureARM64(IRGenModule &IGM, const llvm::Triple &triple,
               SWIFT_ABI_ANDROID_ARM64_OBJC_RESERVED_BITS_MASK);
   } else {
     setToMask(target.PointerSpareBits, 64,
-              SWIFT_ABI_ARM64_SWIFT_SPARE_BITS_MASK);
+              SWIFT_ABI_ARM64_SWIFT_SPARE_BITS_MASK); // Gab: OK, never used for Android
     setToMask(target.ObjCPointerReservedBits, 64,
               SWIFT_ABI_ARM64_OBJC_RESERVED_BITS_MASK);
   }

@@ -25,7 +25,7 @@
 #define STRONG_RC_ONE (1 << 33)
 
 // The mask to apply to BridgeObject values to extract the pointer they contain.
-#define BRIDGEOBJECT_POINTER_BITS (~SWIFT_ABI_ARM64_SWIFT_SPARE_BITS_MASK)
+#define BRIDGEOBJECT_POINTER_BITS (~SWIFT_ABI_ARM64_SWIFT_SPARE_BITS_MASK) // Gab: OK, never used on Android
 
 
 .subsections_via_symbols

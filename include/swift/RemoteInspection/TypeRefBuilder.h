@@ -1709,7 +1709,11 @@ public:
         multiPayloadEnumPointerMask = SWIFT_ABI_ARM_SWIFT_SPARE_BITS_MASK;
       } else {
         // This is not always correct.  But we can't do any better?
+#if defined(__ANDROID__) && defined(__aarch64__)
+        multiPayloadEnumPointerMask = SWIFT_ABI_ANDROID_ARM64_SWIFT_SPARE_BITS_MASK; // Gab: sounds strange
+#else
         multiPayloadEnumPointerMask = SWIFT_ABI_ARM64_SWIFT_SPARE_BITS_MASK;
+#endif
       }
     }
     return multiPayloadEnumPointerMask.value();
